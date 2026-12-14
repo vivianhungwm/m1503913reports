@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>逢甲大學全球行銷碩士班 | Google Ads 搜尋廣告投放專案報告</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter & Noto Sans TC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            orange: '#F97316',  // 朝氣陽光橘
+                            amber: '#F59E0B',   // 溫暖蜂蜜黃
+                            yellow: '#EAB308',  // 活力檸檬金
+                            violet: '#8B5CF6'   // 創意薰衣草紫
+                        },
+                        surface: {
+                            light: '#FFFBEB',
+                            card: '#FFFFFF',
+                            dark: '#0F172A',
+                            darkCard: '#1E293B'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(249, 115, 22, 0.3); border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(249, 115, 22, 0.55); }
+        .tabular-nums { font-variant-numeric: tabular-nums; }
+        .fade-in { animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* 活潑暖陽與檸檬金漸層背景（零藍、零薄荷綠） */
+        .bg-executive-canvas {
+            background-color: #FFFDF8;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(251, 146, 60, 0.14) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(250, 204, 21, 0.14) 0px, transparent 45%),
+                radial-gradient(at 80% 95%, rgba(245, 158, 11, 0.11) 0px, transparent 50%),
+                radial-gradient(rgba(249, 115, 22, 0.05) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+        }
+        .dark .bg-executive-canvas {
+            background-color: #121110;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(249, 115, 22, 0.16) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(234, 179, 8, 0.12) 0px, transparent 45%),
+                radial-gradient(at 85% 90%, rgba(245, 158, 11, 0.10) 0px, transparent 50%),
+                radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+        }
+        /* 活潑彈跳感卡片 */
+        .hover-card {
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+        }
+        .hover-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 28px -10px rgba(249, 115, 22, 0.16), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+        }
+        .dark .hover-card:hover {
+            box-shadow: 0 20px 36px -12px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(251, 146, 60, 0.35);
+        }
+        .bar-animate {
+            transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+    </style>
+</head>
+<body class="bg-executive-canvas text-stone-800 dark:text-stone-100 font-sans antialiased transition-colors duration-300 min-h-screen flex flex-col">
+
+    <!-- 頂部簡報導覽列 -->
+    <header class="sticky top-0 z-30 bg-white/85 dark:bg-stone-900/85 backdrop-blur-2xl border-b border-orange-100 dark:border-stone-800/80 shadow-xs transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <!-- 左側品牌與專案標題 -->
+            <div class="flex items-center gap-3.5 min-w-0">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-orange-500 via-amber-500 to-yellow-400 text-white flex items-center justify-center font-bold text-sm shrink-0 shadow-md shadow-orange-500/25">
+                    FCU
+                </div>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                        <h1 class="font-bold text-sm sm:text-base lg:text-lg text-stone-900 dark:text-white truncate tracking-tight">
+                            逢甲大學全球行銷碩士班 — Google Ads 投放報告
+                        </h1>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs text-stone-500 dark:text-stone-400 truncate">
+                        <span>目標官網：</span>
+                        <a href="https://globalmarketing.fcu.edu.tw/" target="_blank" rel="noopener noreferrer" class="text-orange-600 dark:text-orange-400 hover:underline font-medium truncate">
+                            https://globalmarketing.fcu.edu.tw/ <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                        <span class="text-stone-300 dark:text-stone-700">|</span>
+                        <span class="inline-flex items-center gap-1 font-semibold text-stone-700 dark:text-stone-200 shrink-0">
+                            <i class="fa-solid fa-user-graduate text-orange-500"></i> M1503913 孔維雯
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右側簡報切換與工具 -->
+            <div class="flex items-center gap-2.5 shrink-0">
+                <span class="hidden lg:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-orange-50 text-orange-700 border border-orange-200 dark:bg-orange-950/70 dark:text-orange-300 dark:border-orange-700/60">
+                    <i class="fa-solid fa-id-badge text-orange-500"></i> M1503913 孔維雯
+                </span>
+
+                <span class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 dark:bg-amber-950/70 dark:text-amber-300 dark:border-amber-700/60">
+                    <i class="fa-solid fa-piggy-bank text-orange-500"></i> 預算 NT$ 150 (限 ATM 匯款)
+                </span>
+
+                <button onclick="togglePresentationMode()" id="present-btn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-orange-500 to-amber-500 text-white hover:opacity-95 flex items-center gap-1.5 transition shadow-md shadow-orange-500/25" title="切換課堂全螢幕簡報模式">
+                    <i class="fa-solid fa-display"></i>
+                    <span class="hidden sm:inline">簡報全螢幕</span>
+                </button>
+
+                <button onclick="toggleTheme()" class="p-2.5 rounded-xl bg-orange-50/90 dark:bg-stone-800/90 hover:bg-orange-100 dark:hover:bg-stone-700 text-stone-600 dark:text-stone-300 transition border border-orange-100 dark:border-stone-700/60" title="切換深色/淺色模式">
+                    <i class="fa-solid fa-moon dark:hidden"></i>
+                    <i class="fa-solid fa-sun hidden dark:inline text-amber-400"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- 簡報章節導航分頁列 (Tab Navigation) -->
+        <div class="bg-orange-50/60 dark:bg-stone-950/60 border-t border-orange-100/80 dark:border-stone-800/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-2 overflow-x-auto py-2" id="nav-tabs">
+                <button onclick="switchTab('overview')" id="tab-overview" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-stone-800 text-orange-600 dark:text-orange-400 shadow-sm ring-1 ring-orange-200 dark:ring-stone-700 whitespace-nowrap transition">
+                    <i class="fa-solid fa-gauge-high mr-1.5"></i>1. 核心投放數據總覽
+                </button>
+                <button onclick="switchTab('performance')" id="tab-performance" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-white hover:bg-white/70 dark:hover:bg-stone-800/60 whitespace-nowrap transition">
+                    <i class="fa-solid fa-chart-line mr-1.5"></i>2. 深度趨勢與受眾洞察
+                </button>
+                <button onclick="switchTab('strategy')" id="tab-strategy" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-white hover:bg-white/70 dark:hover:bg-stone-800/60 whitespace-nowrap transition">
+                    <i class="fa-solid fa-bullseye mr-1.5"></i>3. 客群與關鍵字由來
+                </button>
+                <button onclick="switchTab('adcopy')" id="tab-adcopy" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-white hover:bg-white/70 dark:hover:bg-stone-800/60 whitespace-nowrap transition">
+                    <i class="fa-solid fa-pen-nib mr-1.5"></i>4. 15則標題與描述解析
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主簡報內容區 -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-7 pb-24">
+
+        <!-- 簡報視覺封面橫幅 (活潑陽光橘 × 溫暖檸檬金漸層・零藍零綠) -->
+        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-orange-500 via-amber-500 to-yellow-500 text-white p-7 sm:p-9 mb-7 shadow-xl shadow-orange-500/20">
+            <!-- 清爽幾何泡泡光暈裝飾 -->
+            <div class="pointer-events-none absolute -right-12 -top-16 w-72 h-72 rounded-full bg-white/15 blur-2xl"></div>
+            <div class="pointer-events-none absolute left-1/3 -bottom-24 w-64 h-64 rounded-full bg-yellow-200/30 blur-2xl"></div>
+            
+            <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-7">
+                <div class="max-w-2xl">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/20 backdrop-blur-md text-xs font-semibold text-white mb-3.5">
+                        <i class="fa-solid fa-rocket text-yellow-100"></i>
+                        <span>逢甲大學全球行銷碩士班 • Google Ads 實戰成果一覽</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl lg:text-[32px] font-bold tracking-tight leading-tight mb-3">
+                        小預算大效益！NT$ 150 精準導流全紀錄
+                    </h2>
+                    <p class="text-xs sm:text-sm text-orange-50 leading-relaxed">
+                        用 <strong>NT$ 150 (ATM 轉帳預付)</strong> 搭配 <strong>50 組雙語關鍵字</strong> 與 <strong>15 則痛點標題</strong>，7 天內創下 <strong>1,661 次曝光</strong>、<strong>68 次官網點擊</strong>，平均每次點擊只要 <strong>NT$ 2.08</strong>！
+                    </p>
+                </div>
+
+                <!-- 右側三個一眼睇明亮點數據卡 -->
+                <div class="grid grid-cols-3 gap-3 sm:gap-3.5 shrink-0">
+                    <div class="bg-white/15 hover:bg-white/25 transition backdrop-blur-md border border-white/25 rounded-2xl p-3.5 sm:p-4 text-center">
+                        <div class="text-[11px] font-semibold text-orange-50 mb-1">👀 總曝光次數</div>
+                        <div class="text-xl sm:text-2xl font-bold tabular-nums text-white tracking-tight">1,661</div>
+                        <div class="inline-block px-2 py-0.5 rounded-full bg-white/20 text-[10px] font-semibold text-white mt-1">互動率 10.58%</div>
+                    </div>
+                    <div class="bg-white/20 hover:bg-white/30 transition backdrop-blur-md border border-yellow-100/80 rounded-2xl p-3.5 sm:p-4 text-center">
+                        <div class="text-[11px] font-semibold text-orange-50 mb-1">👆 官網點擊數</div>
+                        <div class="text-xl sm:text-2xl font-bold tabular-nums text-yellow-100 tracking-tight">68 <span class="text-xs font-normal text-white">次</span></div>
+                        <div class="inline-block px-2 py-0.5 rounded-full bg-orange-700/35 text-[10px] font-semibold text-white mt-1">CTR 4.09%</div>
+                    </div>
+                    <div class="bg-white/15 hover:bg-white/25 transition backdrop-blur-md border border-white/25 rounded-2xl p-3.5 sm:p-4 text-center">
+                        <div class="text-[11px] font-semibold text-orange-50 mb-1">💰 平均點擊價</div>
+                        <div class="text-xl sm:text-2xl font-bold tabular-nums text-white tracking-tight">$2.08</div>
+                        <div class="inline-block px-2 py-0.5 rounded-full bg-white/20 text-[10px] font-medium text-white mt-1">實花 $141.48</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- 分頁 1：核心投放數據總覽（老師最想睇嘅重點數據一覽）               -->
+        <!-- =============================================================== -->
+        <section id="section-overview" class="space-y-6 fade-in">
+            <!-- 6 大核心成效指標卡（一眼睇明所有關鍵數字） -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- 1. 總點擊次數 -->
+                <div class="hover-card bg-white/95 dark:bg-surface-darkCard/95 backdrop-blur-xs p-6 rounded-2xl border border-stone-200/80 dark:border-stone-800 border-t-4 border-t-orange-500 shadow-xs">
+                    <div class="flex items-center justify-between text-xs font-semibold text-stone-500 dark:text-stone-400 mb-2">
+                        <span>總點擊次數 (Clicks)</span>
+                        <span class="w-9 h-9 rounded-xl bg-orange-50 dark:bg-orange-950/50 text-orange-600 flex items-center justify-center text-sm"><i class="fa-solid fa-arrow-pointer"></i></span>
+                    </div>
+                    <div class="flex items-baseline gap-2">
+                        <span class="text-3xl font-bold text-stone-900 dark:text-white tabular-nums">68</span>
+                        <span class="text-xs font-semibold text-orange-600 dark:text-orange-400">次精準進站</span>
+                    </div>
+                    <p class="text-xs text-stone-500 dark:text-stone-400 mt-2">
+                        100% 導流至 <strong>globalmarketing.fcu.edu.tw</strong>
+                    </p>
+                </div>
+
+                <!-- 2. 總展示次數 -->
+                <div class="hover-card bg-white/95 dark:bg-surface-darkCard/95 backdrop-blur-xs p-6 rounded-2xl border border-stone-200/80 dark:border-stone-800 border-t-4 border-t-amber-500 shadow-xs">
+                    <div class="flex items-center justify-between text-xs font-semibold text-stone-500 dark:text-stone-400 mb-2">
+                        <span>總展示次數 (Impressions)</span>
+                        <span class="w-9 h-9 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-amber-600 flex items-center justify-center text-sm"><i class="fa-solid fa-eye"></i></span>
+                    </div>
+                    <div class="flex items-baseline gap-2">
+                        <span class="text-3xl font-bold text-stone-900 dark:text-white tabular-nums">1,661</span>
+                        <span class="text-xs font-semibold text-amber-600 dark:text-amber-400">次品牌曝光</span>
+                    </div>
+                    <p class="text-xs text-stone-500 dark:text-stone-400 mt-2">
+                        橫跨搜尋、YouTube、探索與多媒體版位
+                    </p>
+                </div>
+
+                <!-- 3. 點閱率 CTR -->
+                <div class="hover-card bg-white/95 dark:bg-surface-darkCard/95 backdrop-blur-xs p-6 rounded-2xl border border-stone-200/80 dark:border-stone-800 border-t-4 border-t-yellow-500 shadow-xs">
+                    <div class="flex items-center justify-between text-xs font-semibold text-stone-500 dark:text-stone-400 mb-2">
+                        <span>平均點閱率 (CTR)</span>
+                        <span class="w-9 h-9 rounded-xl bg-yellow-50 dark:bg-yellow-950/50 text-yellow-600 flex items-center justify-center text-sm"><i class="fa-solid fa-bullseye"></i></span>
+                    </div>
+                    <div class="flex items-baseline gap-2">
+                        <span class="text-3xl font-bold text-stone-900 dark:text-white tabular-nums">4.09%</span>
+                        <span class="text-xs font-semibold text-yellow-600 dark:text-yellow-400">搜尋版位高達 6.06%</span>
+                    </div>
+                    <p class="text-xs text-stone-500 dark:text-stone-400 mt-2">
+                        遠超一般教育產業平均點閱表現
+                    </p>
+                </div>
+
+                <!-- 4. 平均每次點擊成本 CPC -->
+                <div class="hover-card bg-white/95 dark:bg-surface-darkCard/95 backdrop-blur-xs p-6 rounded-2xl border border-stone-200/80 dark:border-stone-800 border-t-4 border-t-orange-400 shadow-xs">
+                    <div class="flex items-center justify-between text-xs font-semibold text-stone-500 dark:text-stone-400 mb-2">
+                        <span>平均每次點擊成本 (Avg. CPC)</span>
+                        <span class="w-9 h-9 rounded-xl bg-orange-50 dark:bg-orange-950/50 text-orange-500 flex items-center justify-center text-sm"><i class="fa-solid fa-coins"></i></span>
+                    </div>
+                    <div class="flex items-baseline gap-2">
+                        <span class="text-3xl font-bold text-stone-900 dark:text-white tabular-nums">NT$ 2.08</span>
+                        <span class="text-xs font-semibold text-orange-600 dark:text-orange-400">超低獲客單價</span>
+                    </div>
+                    <p class="text-xs text-stone-500 dark:text-stone-400 mt-2">
+                        高相關性痛點文案有效壓低競價成本
+                    </p>
+                </div>
+
+                <!-- 5. 總互動次數與互動率 -->
+                <div class="hover-card bg-white/95 dark:bg-surface-darkCard/95 backdrop-blur-xs p-6 rounded-2xl border border-stone-200/80 dark:border-stone-800 border-t-4 border-t-violet-500 shadow-xs">
+                    <div class="flex items-center justify-between text-xs font-semibold text-stone-500 dark:text-stone-400 mb-2">
+                        <span>總互動次數 & 互動率</span>
+                        <span class="w-9 h-9 rounded-xl bg-violet-50 dark:bg-violet-950/50 text-violet-600 flex items-center justify-center text-sm"><i class="fa-solid fa-sparkles"></i></span>
+                    </div>
+                    <div class="flex items-baseline gap-2">
+                        <span class="text-3xl font-bold text-stone-900 dark:text-white tabular-nums">176 <span class="text-base font-normal">次</span></span>
+                        <span class="text-xs font-semibold text-violet-600 dark:text-violet-400">互動率 10.58%</span>
+                    </div>
+                    <p class="text-xs text-stone-500 dark:text-stone-400 mt-2">
+                        平均單次互動成本僅 <strong>NT$ 0.80</strong>
+                    </p>
+                </div>
+
+                <!-- 6. 實際總花費與預算執行率 -->
+                <div class="hover-card bg-white/95 dark:bg-surface-darkCard/95 backdrop-blur-xs p-6 rounded-2xl border border-stone-200/80 dark:border-stone-800 border-t-4 border-t-amber-600 shadow-xs">
+                    <div class="flex items-center justify-between text-xs font-semibold text-stone-500 dark:text-stone-400 mb-2">
+                        <span>實際累積花費 (Total Cost)</span>
+                        <span class="w-9 h-9 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-amber-700 flex items-center justify-center text-sm"><i class="fa-solid fa-wallet"></i></span>
+                    </div>
+                    <div class="flex items-baseline gap-2">
+                        <span class="text-3xl font-bold text-stone-900 dark:text-white tabular-nums">NT$ 141.48</span>
+                        <span class="text-xs font-semibold text-amber-600 dark:text-amber-400">/ NT$ 150 預算</span>
+                    </div>
+                    <div class="w-full h-2 rounded-full bg-stone-100 dark:bg-stone-800 mt-2.5 overflow-hidden">
+                        <div class="h-full bg-gradient-to-r from-orange-500 to-amber-400 rounded-full" style="width: 94.3%"></div>
+                    </div>
+                    <p class="text-[11px] text-stone-500 dark:text-stone-400 mt-1.5">
+                        預算執行率 <strong>94.3%</strong>（ATM 轉帳預付，無超支）
+                    </p>
+                </div>
+            </div>
+
+            <!-- 數據重點結論與投放摘要卡 -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                <!-- 左側 2 欄：三大數據亮點結論 -->
+                <div class="lg:col-span-2 bg-white dark:bg-surface-darkCard rounded-2xl border border-stone-200/80 dark:border-stone-800 p-6 shadow-2xs">
+                    <h2 class="font-bold text-base sm:text-lg text-stone-900 dark:text-white flex items-center gap-2 mb-4">
+                        <i class="fa-solid fa-trophy text-orange-500"></i>
+                        <span>本次廣告投放三大數據亮點結論</span>
+                    </h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="p-4 rounded-2xl bg-orange-50/70 dark:bg-orange-950/25 border border-orange-200/60 dark:border-orange-800/40">
+                            <div class="text-xs font-bold text-orange-600 dark:text-orange-400 mb-1">01. 超高性價比流量</div>
+                            <div class="font-bold text-sm text-stone-900 dark:text-white mb-1.5">每點擊只要 $2.08</div>
+                            <p class="text-xs text-stone-600 dark:text-stone-300 leading-relaxed">
+                                僅用 <strong>NT$ 141.48</strong> 就換取 <strong>68 次官網點擊</strong>與 <strong>1,661 次展示</strong>，每一分經費都精準轉化為潛在考生流量。
+                            </p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-amber-50/70 dark:bg-amber-950/25 border border-amber-200/60 dark:border-amber-800/40">
+                            <div class="text-xs font-bold text-amber-700 dark:text-amber-400 mb-1">02. 搜尋意圖極精準</div>
+                            <div class="font-bold text-sm text-stone-900 dark:text-white mb-1.5">搜尋 CTR 高達 6.06%</div>
+                            <p class="text-xs text-stone-600 dark:text-stone-300 leading-relaxed">
+                                主動搜尋關鍵字的點閱率高達 <strong>6.06%</strong>，整體平均點閱率亦達 <strong>4.09%</strong>，顯示 15 則痛點標題極具吸引力。
+                            </p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-yellow-50/70 dark:bg-yellow-950/25 border border-yellow-200/60 dark:border-yellow-800/40">
+                            <div class="text-xs font-bold text-yellow-700 dark:text-yellow-400 mb-1">03. 行動端夜間爆發</div>
+                            <div class="font-bold text-sm text-stone-900 dark:text-white mb-1.5">92.6% 點擊來自手機</div>
+                            <p class="text-xs text-stone-600 dark:text-stone-300 leading-relaxed">
+                                黃金曝光集中於<strong>晚間 19:00–22:00</strong>，手機端佔了 <strong>92.6% 點擊</strong>，完全符合上班族下班滑手機進修的習慣。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右側 1 欄：基本投放資訊卡（精簡版） -->
+                <div class="bg-white dark:bg-surface-darkCard rounded-2xl border border-stone-200/80 dark:border-stone-800 p-6 shadow-2xs flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-bold text-base text-stone-900 dark:text-white flex items-center gap-2 mb-4">
+                            <i class="fa-solid fa-circle-info text-amber-500"></i>
+                            <span>活動基本資訊</span>
+                        </h3>
+                        <div class="space-y-3 text-xs">
+                            <div class="flex justify-between gap-2 pb-2.5 border-b border-stone-100 dark:border-stone-800">
+                                <span class="text-stone-400">目標網頁</span>
+                                <a href="https://globalmarketing.fcu.edu.tw/" target="_blank" class="font-semibold text-orange-600 dark:text-orange-400 hover:underline truncate">globalmarketing.fcu.edu.tw</a>
+                            </div>
+                            <div class="flex justify-between gap-2 pb-2.5 border-b border-stone-100 dark:border-stone-800">
+                                <span class="text-stone-400">投放走期</span>
+                                <span class="font-semibold text-stone-800 dark:text-stone-200">2026/12/07 – 12/13</span>
+                            </div>
+                            <div class="flex justify-between gap-2 pb-2.5 border-b border-stone-100 dark:border-stone-800">
+                                <span class="text-stone-400">活動類型</span>
+                                <span class="font-semibold text-stone-800 dark:text-stone-200">網站流量（最高成效 PMax）</span>
+                            </div>
+                            <div class="flex justify-between gap-2 pb-2.5 border-b border-stone-100 dark:border-stone-800">
+                                <span class="text-stone-400">受眾範圍</span>
+                                <span class="font-semibold text-stone-800 dark:text-stone-200">台灣 ・ 18–65 歲以上</span>
+                            </div>
+                            <div class="flex justify-between gap-2 pb-2.5 border-b border-stone-100 dark:border-stone-800">
+                                <span class="text-stone-400">日預算調整</span>
+                                <span class="font-semibold text-orange-600 dark:text-orange-400">首2日 $20 → 週末 $50</span>
+                            </div>
+                            <div class="flex justify-between gap-2">
+                                <span class="text-stone-400">付款方式</span>
+                                <span class="font-semibold text-amber-600 dark:text-amber-400">ATM 轉帳預付 NT$ 150</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button onclick="switchTab('performance')" class="mt-5 w-full py-2.5 px-4 rounded-xl bg-orange-50 hover:bg-orange-100 dark:bg-orange-950/50 dark:hover:bg-orange-950/80 text-orange-600 dark:text-orange-300 font-semibold text-xs flex items-center justify-center gap-1.5 transition">
+                        <span>前往第 2 頁：查看深度趨勢與受眾洞察</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- 分頁 2：深度趨勢與受眾洞察（由原第 4 頁調前至第 2 頁）            -->
+        <!-- =============================================================== -->
+        <section id="section-performance" class="space-y-6 hidden fade-in">
+            <!-- 每日成效折線圖與指標切換 -->
+            <div class="bg-white dark:bg-surface-darkCard rounded-2xl border border-stone-200/80 dark:border-stone-800 p-6 shadow-2xs">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                    <div>
+                        <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 mb-1.5">
+                            <i class="fa-solid fa-sliders"></i> 動態預算控管：頭兩日設限額 TWD 20/日 → 星期六日調升至 TWD 50/日
+                        </div>
+                        <h2 class="font-bold text-lg text-stone-900 dark:text-white">7 日投放趨勢圖（2026/12/07 – 12/13）</h2>
+                        <p class="text-xs text-stone-500 dark:text-stone-400">前期以 TWD 20/日 穩健測試水溫，週末放寬至 TWD 50/日 成功迎來週日 28 次點擊高峰</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="setPerfMetric('clicks')" id="perf-btn-clicks" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-orange-50 text-orange-600 border border-orange-200 dark:bg-orange-950/60 dark:text-orange-300 dark:border-orange-800 transition">點擊次數 (68)</button>
+                        <button onclick="setPerfMetric('impressions')" id="perf-btn-impressions" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-stone-100 text-stone-600 dark:bg-stone-800 dark:text-stone-300 transition">展示次數 (1,661)</button>
+                        <button onclick="setPerfMetric('cost')" id="perf-btn-cost" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-stone-100 text-stone-600 dark:bg-stone-800 dark:text-stone-300 transition">花費成本 ($141.48)</button>
+                    </div>
+                </div>
+                <div id="perf-chart-wrapper" class="w-full h-60">
+                    <svg id="perf-chart-svg" class="w-full h-full overflow-visible"></svg>
+                </div>
+            </div>
+
+            <!-- 星期幾與時段分布 & 跨裝置廣告成效 -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- 左側：星期幾和時段顯示的成效 -->
+                <div class="hover-card bg-white dark:bg-surface-darkCard rounded-2xl border border-stone-200/80 dark:border-stone-800 p-5 sm:p-6 shadow-2xs flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                            <h3 class="font-bold text-base text-stone-900 dark:text-white flex items-center gap-2">
+                                <i class="fa-regular fa-clock text-orange-500"></i>
+                                <span>黃金曝光時段熱力圖</span>
+                            </h3>
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-orange-50 text-orange-700 dark:bg-orange-950/60 dark:text-orange-300">晚間 19:00 – 22:00 最熱</span>
+                        </div>
+                        <p class="text-xs text-stone-500 dark:text-stone-400 mb-4">週日、週二晚間下班後為最高曝光峰段</p>
+
+                        <!-- 視覺化時段熱力矩陣（暖陽橘色階） -->
+                        <div class="bg-stone-50/90 dark:bg-stone-800/50 rounded-xl p-4 border border-stone-200/70 dark:border-stone-700/60">
+                            <div class="grid grid-cols-9 gap-1.5 text-[11px] text-center text-stone-400 mb-2">
+                                <div class="text-left font-medium">星期</div>
+                                <div>06時</div>
+                                <div>09時</div>
+                                <div>12時</div>
+                                <div>15時</div>
+                                <div>18時</div>
+                                <div class="font-bold text-orange-600">19時</div>
+                                <div class="font-bold text-orange-600">20時</div>
+                                <div>22時</div>
+                            </div>
+                            <div class="space-y-1.5 text-xs">
+                                <div class="grid grid-cols-9 gap-1.5 items-center">
+                                    <span class="font-semibold text-stone-700 dark:text-stone-200">週日</span>
+                                    <div class="h-5 rounded bg-stone-200/50 dark:bg-stone-700/40"></div>
+                                    <div class="h-5 rounded bg-stone-200/50 dark:bg-stone-700/40"></div>
+                                    <div class="h-5 rounded bg-stone-200/50 dark:bg-stone-700/40"></div>
+                                    <div class="h-5 rounded bg-stone-200/50 dark:bg-stone-700/40"></div>
+                                    <div class="h-5 rounded bg-orange-200 dark:bg-orange-900/60"></div>
+                                    <div class="h-5 rounded bg-orange-500 shadow-2xs"></div>
+                                    <div class="h-5 rounded bg-orange-500 shadow-2xs"></div>
+                                    <div class="h-5 rounded bg-orange-100 dark:bg-orange-950/60"></div>
+                                </div>
+                                <div class="grid grid-cols-9 gap-1.5 items-center">
+                                    <span class="font-semibold text-stone-700 dark:text-stone-200">週二</span>
+                                    <div class="h-5 rounded bg-stone-200/50 dark:bg-stone-700/40"></div>
+                                    <div class="h-5 rounded bg-stone-200/50 dark:bg-stone-700/40"></div>
+                                    <div class="h-5 rounded bg-orange-100 dark:bg-orange-950/60"></div>
+                                    <div class="h-5 rounded bg-stone-200/50 dark:bg-stone-700/40"></div>
+                                    <div class="h-5 rounded bg-stone-200/50 dark:bg-stone-700/40"></div>
+                                    <div class="h-5 rounded bg-orange-400 dark:bg-orange-600"></div>
+                                    <div class="h-5 rounded bg-orange-500 shadow-2xs"></div>
+                                    <div class="h-5 rounded bg-orange-200 dark:bg-orange-900/60"></div>
+                                </div>
+                                <div class="grid grid-cols-9 gap-1.5 items-center">
+                                    <span class="font-semibold text-stone-700 dark:text-stone-200">週三</span>
+                                    <div class="h-5 rounded bg-orange-200 dark:bg-orange-900/60"></div>
+                                    <div class="h-5 rounded bg-orange-100 dark:bg-orange-950/60"></div>
+                                    <div class="h-5 rounded bg-stone-200/50 dark:bg-stone-700/40"></div>
+                                    <div class="h-5 rounded bg-stone-200/50 dark:bg-stone-700/40"></div>
+                                    <div class="h-5 rounded bg-stone-200/50 dark:bg-stone-700/40"></div>
+                                    <div class="h-5 rounded bg-stone-200/50 dark:bg-stone-700/40"></div>
+                                    <div class="h-5 rounded bg-stone-200/50 dark:bg-stone-700/40"></div>
+                                    <div class="h-5 rounded bg-stone-200/50 dark:bg-stone-700/40"></div>
+                                </div>
+                                <div class="grid grid-cols-9 gap-1.5 items-center">
+                                    <span class="font-semibold text-stone-700 dark:text-stone-200">週四</span>
+                                    <div class="h-5 rounded bg-stone-200/50 dark:bg-stone-700/40"></div>
+                                    <div class="h-5 rounded bg-stone-200/50 dark:bg-stone-700/40"></div>
+                                    <div class="h-5 rounded bg-stone-200/50 dark:bg-stone-700/40"></div>
+                                    <div class="h-5 rounded bg-stone-200/50 dark:bg-stone-700/40"></div>
+                                    <div class="h-5 rounded bg-orange-100 dark:bg-orange-950/60"></div>
+                                    <div class="h-5 rounded bg-orange-200 dark:bg-orange-900/60"></div>
+                                    <div class="h-5 rounded bg-orange-200 dark:bg-orange-900/60"></div>
+                                    <div class="h-5 rounded bg-orange-100 dark:bg-orange-950/60"></div>
+                                </div>
+                                <div class="grid grid-cols-9 gap-1.5 items-center">
+                                    <span class="font-semibold text-stone-700 dark:text-stone-200">週五/六</span>
+                                    <div class="h-5 rounded bg-stone-200/50 dark:bg-stone-700/40"></div>
+                                    <div class="h-5 rounded bg-stone-200/50 dark:bg-stone-700/40"></div>
+                                    <div class="h-5 rounded bg-stone-200/50 dark:bg-stone-700/40"></div>
+                                    <div class="h-5 rounded bg-stone-200/50 dark:bg-stone-700/40"></div>
+                                    <div class="h-5 rounded bg-stone-200/50 dark:bg-stone-700/40"></div>
+                                    <div class="h-5 rounded bg-orange-100 dark:bg-orange-950/60"></div>
+                                    <div class="h-5 rounded bg-orange-200 dark:bg-orange-900/60"></div>
+                                    <div class="h-5 rounded bg-orange-100 dark:bg-orange-950/60"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 p-3 rounded-xl bg-orange-50/80 dark:bg-orange-950/30 border border-orange-200/60 dark:border-orange-800/50 text-xs text-orange-900 dark:text-orange-200 leading-relaxed">
+                        <strong><i class="fa-solid fa-user-clock text-orange-500 mr-1"></i>受眾作息印證：</strong>曝光集中在<strong>晚間 19:00 – 22:00</strong> 與<strong>週三清晨通勤時段</strong>，精準吻合上班族利用空檔搜尋進修的習慣。
+                    </div>
+                </div>
+
+                <!-- 右側：跨裝置廣告成效 -->
+                <div class="hover-card bg-white dark:bg-surface-darkCard rounded-2xl border border-stone-200/80 dark:border-stone-800 p-5 sm:p-6 shadow-2xs flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                            <h3 class="font-bold text-base text-stone-900 dark:text-white flex items-center gap-2">
+                                <i class="fa-solid fa-mobile-screen-button text-amber-500"></i>
+                                <span>跨裝置廣告成效比例</span>
+                            </h3>
+                            <div class="flex items-center gap-3 text-[11px] font-medium">
+                                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-orange-500 inline-block"></span>手機</span>
+                                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-amber-400 inline-block"></span>平板</span>
+                                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-violet-400 inline-block"></span>電腦</span>
+                            </div>
+                        </div>
+                        <p class="text-xs text-stone-500 dark:text-stone-400 mb-5">行動端（手機＋平板）包辦 100% 網站點擊！</p>
+
+                        <div class="space-y-5 text-xs">
+                            <!-- 成本占比 -->
+                            <div>
+                                <div class="flex justify-between font-semibold mb-1.5">
+                                    <span class="text-stone-700 dark:text-stone-200">總成本分布 (NT$ 141.48)</span>
+                                    <span class="tabular-nums text-stone-500">手機 95.2% ・ 平板 4.8% ・ 電腦 0.0%</span>
+                                </div>
+                                <div class="w-full h-4 rounded-lg overflow-hidden flex bg-stone-100 dark:bg-stone-800">
+                                    <div class="bg-orange-500 h-full flex items-center justify-center text-[10px] font-bold text-white" style="width: 95.2%">95.2%</div>
+                                    <div class="bg-amber-400 h-full" style="width: 4.8%" title="平板電腦 4.8%"></div>
+                                </div>
+                            </div>
+
+                            <!-- 展示次數占比 -->
+                            <div>
+                                <div class="flex justify-between font-semibold mb-1.5">
+                                    <span class="text-stone-700 dark:text-stone-200">展示次數分布 (1,661 次)</span>
+                                    <span class="tabular-nums text-stone-500">手機 85.6% ・ 平板 14.1% ・ 電腦 0.2%</span>
+                                </div>
+                                <div class="w-full h-4 rounded-lg overflow-hidden flex bg-stone-100 dark:bg-stone-800">
+                                    <div class="bg-orange-500 h-full flex items-center justify-center text-[10px] font-bold text-white" style="width: 85.6%">85.6%</div>
+                                    <div class="bg-amber-400 h-full flex items-center justify-center text-[10px] font-bold text-stone-900" style="width: 14.1%">14.1%</div>
+                                    <div class="bg-violet-400 h-full" style="width: 0.3%" title="電腦 0.2%"></div>
+                                </div>
+                            </div>
+
+                            <!-- 點擊次數占比 -->
+                            <div>
+                                <div class="flex justify-between font-semibold mb-1.5">
+                                    <span class="text-stone-700 dark:text-stone-200">點擊次數分布 (68 次)</span>
+                                    <span class="tabular-nums text-stone-500">手機 92.6% ・ 平板 7.4% ・ 電腦 0.0%</span>
+                                </div>
+                                <div class="w-full h-4 rounded-lg overflow-hidden flex bg-stone-100 dark:bg-stone-800">
+                                    <div class="bg-orange-500 h-full flex items-center justify-center text-[10px] font-bold text-white" style="width: 92.6%">92.6%</div>
+                                    <div class="bg-amber-400 h-full flex items-center justify-center text-[10px] font-bold text-stone-900" style="width: 7.4%">7.4%</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 p-3 rounded-xl bg-amber-50/90 dark:bg-amber-950/30 border border-amber-200/70 dark:border-amber-800/50 text-xs text-amber-900 dark:text-amber-200 leading-relaxed">
+                        <strong><i class="fa-solid fa-mobile-screen text-orange-500 mr-1"></i>行動優先建議：</strong>高達 <strong>92.6% 點擊來自手機</strong>，建議官網手機版首屏直接放上「招生簡章下載」與「LINE 諮詢」，轉換率會更高！
+                    </div>
+                </div>
+            </div>
+
+            <!-- CSV 官方匯出報表實證明細 -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- 左側：到達網頁報告 -->
+                <div class="hover-card bg-white dark:bg-surface-darkCard rounded-2xl border border-stone-200/80 dark:border-stone-800 p-5 sm:p-6 shadow-2xs flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                            <h3 class="font-bold text-base text-stone-900 dark:text-white flex items-center gap-2">
+                                <i class="fa-solid fa-link text-orange-500"></i>
+                                <span>到達網頁成效（官方 CSV 報表）</span>
+                            </h3>
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200/80 dark:bg-amber-950/60 dark:text-amber-300">100% 導流官網</span>
+                        </div>
+                        <p class="text-xs text-stone-500 dark:text-stone-400 mb-4">資料來源：《到達網頁報告.csv》（2026/12/07 – 12/13）</p>
+
+                        <div class="overflow-x-auto rounded-xl border border-stone-200/80 dark:border-stone-700/70">
+                            <table class="w-full text-left text-xs">
+                                <thead class="bg-orange-50/70 dark:bg-stone-800/80 text-stone-600 dark:text-stone-400 border-b border-stone-200/80 dark:border-stone-700/70">
+                                    <tr>
+                                        <th class="py-2.5 px-3 font-semibold">到達網頁 URL</th>
+                                        <th class="py-2.5 px-2 font-semibold text-right">點擊</th>
+                                        <th class="py-2.5 px-2 font-semibold text-right">展示</th>
+                                        <th class="py-2.5 px-2 font-semibold text-right">CTR</th>
+                                        <th class="py-2.5 px-3 font-semibold text-right">平均 CPC</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-stone-100 dark:divide-stone-800">
+                                    <tr class="bg-white dark:bg-surface-darkCard">
+                                        <td class="py-3 px-3 font-medium text-orange-600 dark:text-orange-400 break-all">
+                                            <a href="https://globalmarketing.fcu.edu.tw/" target="_blank" class="hover:underline">https://globalmarketing.fcu.edu.tw/</a>
+                                        </td>
+                                        <td class="py-3 px-2 text-right font-bold tabular-nums text-stone-900 dark:text-white">68</td>
+                                        <td class="py-3 px-2 text-right tabular-nums text-stone-600 dark:text-stone-300">1,661</td>
+                                        <td class="py-3 px-2 text-right font-semibold tabular-nums text-orange-600 dark:text-orange-400">4.09%</td>
+                                        <td class="py-3 px-3 text-right font-semibold tabular-nums text-stone-900 dark:text-white">NT$ 2.08</td>
+                                    </tr>
+                                    <tr class="bg-stone-50/80 dark:bg-stone-800/40 font-bold text-stone-800 dark:text-stone-200">
+                                        <td class="py-2.5 px-3">總計：廣告活動 (全部)</td>
+                                        <td class="py-2.5 px-2 text-right tabular-nums">68</td>
+                                        <td class="py-2.5 px-2 text-right tabular-nums">1,661</td>
+                                        <td class="py-2.5 px-2 text-right tabular-nums">4.09%</td>
+                                        <td class="py-2.5 px-3 text-right tabular-nums">NT$ 2.08</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 p-3 rounded-xl bg-stone-50 dark:bg-stone-800/50 border border-stone-200/70 dark:border-stone-700/60 text-xs text-stone-600 dark:text-stone-300 leading-relaxed">
+                        <strong><i class="fa-solid fa-circle-check text-orange-500 mr-1"></i>100% 精準導流：</strong>所有 <strong>68 次點擊</strong>（費用 NT$ 141.48）全部精準導入逢甲全球行銷碩士班首頁。
+                    </div>
+                </div>
+
+                <!-- 右側：搜尋字詞分析資料報告 -->
+                <div class="hover-card bg-white dark:bg-surface-darkCard rounded-2xl border border-stone-200/80 dark:border-stone-800 p-5 sm:p-6 shadow-2xs flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                            <h3 class="font-bold text-base text-stone-900 dark:text-white flex items-center gap-2">
+                                <i class="fa-solid fa-magnifying-glass-chart text-amber-500"></i>
+                                <span>搜尋字詞分析（官方 CSV 報表）</span>
+                            </h3>
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-orange-50 text-orange-700 dark:bg-orange-950/60 dark:text-orange-300">搜尋 vs 探索雙軌</span>
+                        </div>
+                        <p class="text-xs text-stone-500 dark:text-stone-400 mb-4">資料來源：《搜尋字詞分析資料報告.csv》（2026/12/07 – 12/13）</p>
+
+                        <div class="overflow-x-auto rounded-xl border border-stone-200/80 dark:border-stone-700/70">
+                            <table class="w-full text-left text-xs">
+                                <thead class="bg-orange-50/70 dark:bg-stone-800/80 text-stone-600 dark:text-stone-400 border-b border-stone-200/80 dark:border-stone-700/70">
+                                    <tr>
+                                        <th class="py-2.5 px-3 font-semibold">搜尋類別 / 流量來源</th>
+                                        <th class="py-2.5 px-2 font-semibold text-right">點擊</th>
+                                        <th class="py-2.5 px-2 font-semibold text-right">展示</th>
+                                        <th class="py-2.5 px-2 font-semibold text-right">CTR</th>
+                                        <th class="py-2.5 px-3 font-semibold text-right">費用</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-stone-100 dark:divide-stone-800">
+                                    <tr class="bg-white dark:bg-surface-darkCard">
+                                        <td class="py-2.5 px-3 font-semibold text-stone-900 dark:text-white">
+                                            <span class="inline-block w-2 h-2 rounded-full bg-orange-500 mr-1.5"></span>主動搜尋字詞匹配 (Search)
+                                        </td>
+                                        <td class="py-2.5 px-2 text-right font-bold tabular-nums text-orange-600">2</td>
+                                        <td class="py-2.5 px-2 text-right tabular-nums text-stone-600 dark:text-stone-300">33</td>
+                                        <td class="py-2.5 px-2 text-right font-bold tabular-nums text-orange-600 dark:text-orange-400">6.06%</td>
+                                        <td class="py-2.5 px-3 text-right tabular-nums text-stone-700 dark:text-stone-300">NT$ 7.45</td>
+                                    </tr>
+                                    <tr class="bg-white dark:bg-surface-darkCard">
+                                        <td class="py-2.5 px-3 font-medium text-stone-700 dark:text-stone-300">
+                                            <span class="inline-block w-2 h-2 rounded-full bg-amber-400 mr-1.5"></span>其他探索與推薦版位 (PMax AI)
+                                        </td>
+                                        <td class="py-2.5 px-2 text-right font-bold tabular-nums text-stone-900 dark:text-white">66</td>
+                                        <td class="py-2.5 px-2 text-right tabular-nums text-stone-600 dark:text-stone-300">1,628</td>
+                                        <td class="py-2.5 px-2 text-right tabular-nums text-stone-600 dark:text-stone-300">4.05%</td>
+                                        <td class="py-2.5 px-3 text-right tabular-nums text-stone-700 dark:text-stone-300">NT$ 134.03</td>
+                                    </tr>
+                                    <tr class="bg-stone-50/80 dark:bg-stone-800/40 font-bold text-stone-800 dark:text-stone-200">
+                                        <td class="py-2.5 px-3">總計：全部搜尋與探索流量</td>
+                                        <td class="py-2.5 px-2 text-right tabular-nums">68</td>
+                                        <td class="py-2.5 px-2 text-right tabular-nums">1,661</td>
+                                        <td class="py-2.5 px-2 text-right tabular-nums">4.09%</td>
+                                        <td class="py-2.5 px-3 text-right tabular-nums">NT$ 141.48</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 p-3 rounded-xl bg-orange-50/80 dark:bg-orange-950/30 border border-orange-200/60 dark:border-orange-800/50 text-xs text-orange-900 dark:text-orange-200 leading-relaxed">
+                        <strong><i class="fa-solid fa-magnifying-glass-plus text-orange-500 mr-1"></i>雙軌流量互補：</strong>主動搜尋版位點閱率高達 <strong>6.06%</strong>，同時 PMax 探索版位以超低單價擴大 <strong>66 次</strong>潛在升學受眾觸及！
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- 分頁 3：關鍵字與目標客群的由來說明（順延為第 3 頁）                 -->
+        <!-- =============================================================== -->
+        <section id="section-strategy" class="space-y-6 hidden fade-in">
+            <!-- 目標客群 (Target Audience) 人物誌與由來 -->
+            <div class="bg-white dark:bg-surface-darkCard rounded-2xl border border-stone-200/80 dark:border-stone-800 p-6 shadow-2xs">
+                <div class="mb-5">
+                    <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-orange-100 text-orange-700 dark:bg-orange-950 dark:text-orange-300">報告重點 1：目標客群設定由來</span>
+                    <h2 class="font-bold text-lg text-stone-900 dark:text-white mt-2">目標客群 (Target Audience) 四大受眾畫像</h2>
+                    <p class="text-xs sm:text-sm text-stone-500 dark:text-stone-400 mt-1">
+                        地區鎖定<strong>「台灣」</strong>，年齡涵蓋<strong>18 至 65 歲以上</strong>、不限性別與家長身分，透過精準文案吸引以下四大核心族群：
+                    </p>
+                </div>
+
+                <!-- 人口統計維度設定摘要條 -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5 p-4 rounded-xl bg-orange-50/70 dark:bg-stone-800/60 border border-orange-100 dark:border-stone-700/60 text-xs">
+                    <div>
+                        <span class="text-stone-400 block mb-0.5">投放地區</span>
+                        <span class="font-bold text-stone-800 dark:text-white"><i class="fa-solid fa-location-dot text-orange-500 mr-1"></i>台灣 (全區)</span>
+                    </div>
+                    <div>
+                        <span class="text-stone-400 block mb-0.5">性別設定</span>
+                        <span class="font-bold text-stone-800 dark:text-white">女性、男性、不明</span>
+                    </div>
+                    <div>
+                        <span class="text-stone-400 block mb-0.5">年齡層範圍</span>
+                        <span class="font-bold text-stone-800 dark:text-white">18 至 65 歲以上</span>
+                    </div>
+                    <div>
+                        <span class="text-stone-400 block mb-0.5">家長身分</span>
+                        <span class="font-bold text-stone-800 dark:text-white">有子女、無子女、不明</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="audience-cards-grid">
+                    <!-- 由 JS 動態渲染受眾由來卡片 -->
+                </div>
+            </div>
+
+            <!-- 關鍵字規劃策略與四大維度由來 -->
+            <div class="bg-white dark:bg-surface-darkCard rounded-2xl border border-stone-200/80 dark:border-stone-800 p-6 shadow-2xs">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                    <div>
+                        <h2 class="font-bold text-lg text-stone-900 dark:text-white">50 組關鍵字（搜尋主題）五大分類由來</h2>
+                        <p class="text-xs sm:text-sm text-stone-500 dark:text-stone-400 mt-0.5">
+                            把 50 組中英文關鍵字拆成<strong>五大主題維度</strong>，點擊下方分類按鈕即可快速篩選檢視：
+                        </p>
+                    </div>
+                    <!-- 關鍵字分類篩選 -->
+                    <div class="flex flex-wrap gap-1.5" id="kw-filter-buttons">
+                        <!-- 由 JS 動態渲染 -->
+                    </div>
+                </div>
+
+                <!-- 五大關鍵字維度策略由來卡片 -->
+                <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-3 mb-5" id="kw-pillar-cards">
+                    <!-- 由 JS 動態渲染 -->
+                </div>
+
+                <!-- 完整 50 組關鍵字標籤雲檢視 -->
+                <div class="p-4 sm:p-5 rounded-2xl bg-stone-50/90 dark:bg-stone-800/40 border border-stone-200/80 dark:border-stone-700/60">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-bold text-stone-700 dark:text-stone-200">
+                            <i class="fa-solid fa-tags text-orange-500 mr-1.5"></i>實際投放關鍵字清單（共 <span id="kw-visible-count">50</span> 組）
+                        </span>
+                        <span class="text-[11px] text-stone-400">點選上方標籤可篩選</span>
+                    </div>
+                    <div class="flex flex-wrap gap-2" id="keyword-tags-container">
+                        <!-- 由 JS 動態渲染 50 組關鍵字標籤 -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- 分頁 4：15 則廣告標題、4 則長標題與 5 則說明解析（順延為第 4 頁）   -->
+        <!-- =============================================================== -->
+        <section id="section-adcopy" class="space-y-6 hidden fade-in">
+            
+            <!-- Google 搜尋結果即時預覽模擬器 -->
+            <div class="bg-white dark:bg-surface-darkCard rounded-2xl border border-stone-200/80 dark:border-stone-800 p-6 shadow-2xs">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                    <div>
+                        <h2 class="font-bold text-base text-stone-900 dark:text-white flex items-center gap-2">
+                            <i class="fa-brands fa-google text-orange-500"></i>
+                            <span>全版位廣告實際預覽（對應後台 5 大渠道截圖）</span>
+                        </h2>
+                        <p class="text-xs text-stone-500 dark:text-stone-400">切換不同平台版位，檢視 15 則標題、5 則描述、11 張圖片與附加資訊的實際呈現</p>
+                    </div>
+                    <button onclick="shuffleAdPreview()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-orange-50 text-orange-700 hover:bg-orange-100 dark:bg-orange-950/60 dark:text-orange-300 border border-orange-200 dark:border-orange-800 transition self-start sm:self-auto">
+                        <i class="fa-solid fa-shuffle mr-1.5"></i>換一組文案預覽
+                    </button>
+                </div>
+
+                <!-- 5 大渠道版位切換鈕 -->
+                <div class="flex flex-wrap gap-2 mb-4" id="placement-tabs">
+                    <button onclick="setPreviewChannel('search')" id="ch-btn-search" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-orange-500 text-white shadow-2xs transition">
+                        <i class="fa-brands fa-google mr-1"></i>搜尋廣告 (手機/桌機)
+                    </button>
+                    <button onclick="setPreviewChannel('display')" id="ch-btn-display" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 hover:bg-stone-200 transition">
+                        <i class="fa-regular fa-image mr-1 text-amber-500"></i>圖像多媒體 (11張圖)
+                    </button>
+                    <button onclick="setPreviewChannel('youtube')" id="ch-btn-youtube" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 hover:bg-stone-200 transition">
+                        <i class="fa-brands fa-youtube mr-1 text-orange-600"></i>YouTube 首頁動態
+                    </button>
+                    <button onclick="setPreviewChannel('discover')" id="ch-btn-discover" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 hover:bg-stone-200 transition">
+                        <i class="fa-solid fa-compass mr-1 text-yellow-500"></i>探索 (Discover)
+                    </button>
+                    <button onclick="setPreviewChannel('gmail')" id="ch-btn-gmail" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 hover:bg-stone-200 transition">
+                        <i class="fa-regular fa-envelope mr-1 text-violet-500"></i>Gmail 廣告
+                    </button>
+                </div>
+
+                <!-- 模擬 Google SERP 搜尋廣告卡片 (含網站連結與通話附加資訊) -->
+                <div id="preview-box-search" class="max-w-2xl bg-stone-50 dark:bg-stone-900/90 rounded-2xl p-5 border border-stone-200/90 dark:border-stone-700/80">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="text-[11px] font-bold text-stone-800 dark:text-stone-200">贊助商廣告 • 搜尋版位（流動裝置 / 桌面電腦）</span>
+                        <span class="text-[11px] text-orange-600 dark:text-orange-400 font-medium">含網站連結 & 通話附加資訊</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 mb-2">
+                        <!-- 還原截圖中的橘色 MARKETING 九宮格標誌 -->
+                        <div class="w-8 h-8 rounded-lg bg-orange-500 text-white text-[7px] font-extrabold leading-none grid grid-cols-3 place-items-center p-1 shrink-0 shadow-2xs">
+                            <span>M</span><span>A</span><span>R</span>
+                            <span>K</span><span>E</span><span>T</span>
+                            <span>I</span><span>N</span><span>G</span>
+                        </div>
+                        <div>
+                            <div class="text-xs font-semibold text-stone-800 dark:text-stone-200 leading-tight">逢甲大學全球行銷碩士班</div>
+                            <div class="text-[11px] text-stone-500 dark:text-stone-400 leading-tight">globalmarketing.fcu.edu.tw/</div>
+                        </div>
+                    </div>
+                    <a href="https://globalmarketing.fcu.edu.tw/" target="_blank" id="serp-preview-headline" class="block text-lg sm:text-xl font-bold text-orange-600 dark:text-orange-400 hover:underline mb-1.5">
+                        畢業即失業？直接拿外商通行證 – AI 時代，行銷人怎升級？
+                    </a>
+                    <p id="serp-preview-description" class="text-xs sm:text-sm text-stone-600 dark:text-stone-300 leading-relaxed mb-3">
+                        進修最怕讀死書！由企業總經理親授商業決策與品牌定位，把你的職場歷練化為升遷資本。拒絕無效拖延！24學分高效修業，亦可銜接英國 Essex 雙聯學位，用最短時間拉高起薪。
+                    </p>
+                    <!-- 實際截圖中的網站連結膠囊 (Sitelinks) -->
+                    <div class="flex flex-wrap gap-2 mb-3">
+                        <span class="px-3 py-1 rounded-full text-xs font-medium bg-white dark:bg-stone-800 text-orange-700 dark:text-orange-300 border border-stone-200 dark:border-stone-700">國際雙聯學位</span>
+                        <span class="px-3 py-1 rounded-full text-xs font-medium bg-white dark:bg-stone-800 text-orange-700 dark:text-orange-300 border border-stone-200 dark:border-stone-700">116學年度碩士班甄選招生</span>
+                        <span class="px-3 py-1 rounded-full text-xs font-medium bg-white dark:bg-stone-800 text-orange-700 dark:text-orange-300 border border-stone-200 dark:border-stone-700">課程特色</span>
+                        <span class="px-3 py-1 rounded-full text-xs font-medium bg-white dark:bg-stone-800 text-orange-700 dark:text-orange-300 border border-stone-200 dark:border-stone-700">招生資訊</span>
+                    </div>
+                    <!-- 實際截圖中的通話附加資訊 -->
+                    <div class="pt-2.5 border-t border-stone-200/80 dark:border-stone-700/80 flex items-center gap-2 text-xs font-semibold text-stone-700 dark:text-stone-200">
+                        <i class="fa-solid fa-phone text-orange-500"></i>
+                        <span>撥打 04 2451 7250（系辦招生諮詢專線）</span>
+                    </div>
+                </div>
+
+                <!-- 模擬多媒體 / YouTube / 探索 / Gmail 視覺卡片 -->
+                <div id="preview-box-visual" class="hidden max-w-2xl bg-stone-50 dark:bg-stone-900/90 rounded-2xl p-5 border border-stone-200/90 dark:border-stone-700/80">
+                    <div class="flex items-center justify-between mb-3">
+                        <span id="visual-channel-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">圖像多媒體廣告版位</span>
+                        <span class="text-[11px] text-stone-400">搭配 11 張圖片、5:49 學程影音與 MARKETING 標誌</span>
+                    </div>
+                    <div class="rounded-xl overflow-hidden bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 shadow-2xs">
+                        <div id="visual-media-banner" class="h-36 sm:h-44 bg-gradient-to-r from-orange-100 via-amber-50 to-yellow-50 dark:from-stone-800 dark:to-stone-700 flex items-center justify-between px-6 relative">
+                            <div>
+                                <span class="px-2 py-0.5 rounded bg-orange-500 text-white text-[10px] font-bold">FCU GLOBAL MARKETING</span>
+                                <div class="font-bold text-base sm:text-lg text-stone-800 dark:text-white mt-1.5">職場菁英 × 商管策略實戰</div>
+                                <div class="text-xs text-stone-500 dark:text-stone-300 mt-0.5">11 張實戰職場情境圖自動輪播優化</div>
+                            </div>
+                            <div class="w-16 h-16 rounded-2xl bg-white/80 dark:bg-stone-900/60 flex items-center justify-center text-orange-500 text-2xl shadow-xs">
+                                <i class="fa-solid fa-people-group"></i>
+                            </div>
+                        </div>
+                        <div class="p-4 flex items-center justify-between gap-4">
+                            <div class="flex items-start gap-3 min-w-0">
+                                <div class="w-9 h-9 rounded-lg bg-orange-500 text-white text-[7px] font-extrabold leading-none grid grid-cols-3 place-items-center p-1 shrink-0 mt-0.5">
+                                    <span>M</span><span>A</span><span>R</span>
+                                    <span>K</span><span>E</span><span>T</span>
+                                    <span>I</span><span>N</span><span>G</span>
+                                </div>
+                                <div class="min-w-0">
+                                    <div id="visual-preview-headline" class="font-bold text-sm sm:text-base text-stone-900 dark:text-white truncate">不讀死書，跟 CEO 學品牌</div>
+                                    <p id="visual-preview-desc" class="text-xs text-stone-600 dark:text-stone-300 line-clamp-2 mt-0.5">
+                                        進修最怕讀死書！由企業總經理親授商業決策與品牌定位，把你的職場歷練化為升遷資本。
+                                    </p>
+                                    <div class="text-[11px] text-stone-400 mt-1">Sponsored • 逢甲大學全球行銷碩士班</div>
+                                </div>
+                            </div>
+                            <span class="w-9 h-9 rounded-full bg-orange-500 text-white flex items-center justify-center shrink-0 shadow-xs">
+                                <i class="fa-solid fa-chevron-right text-xs"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 15 則廣告標題解析網格 (專案規範重點 2) -->
+            <div class="bg-white dark:bg-surface-darkCard rounded-2xl border border-stone-200/80 dark:border-stone-800 p-6 shadow-2xs">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+                    <div>
+                        <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-orange-100 text-orange-700 dark:bg-orange-950 dark:text-orange-300">報告重點 2：15 則廣告標題全填滿</span>
+                        <h3 class="font-bold text-lg text-stone-900 dark:text-white mt-2">15 則短標題（每則 ≤ 30 半形字）與撰寫策略解析</h3>
+                    </div>
+                    <span class="text-xs font-semibold text-orange-600 dark:text-orange-400">
+                        <i class="fa-solid fa-circle-check mr-1"></i>15 / 15 則全數達標
+                    </span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="headlines-grid"></div>
+            </div>
+
+            <!-- 4 則長標題解析網格 -->
+            <div class="bg-white dark:bg-surface-darkCard rounded-2xl border border-stone-200/80 dark:border-stone-800 p-6 shadow-2xs">
+                <div class="mb-5">
+                    <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">PMax 進階版位標題</span>
+                    <h3 class="font-bold text-lg text-stone-900 dark:text-white mt-2">4 則長標題（Long Headlines）與訴求解析</h3>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="long-headlines-grid"></div>
+            </div>
+
+            <!-- 5 則廣告說明解析網格 (專案規範重點 3) -->
+            <div class="bg-white dark:bg-surface-darkCard rounded-2xl border border-stone-200/80 dark:border-stone-800 p-6 shadow-2xs">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+                    <div>
+                        <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">報告重點 3：廣告說明全填滿</span>
+                        <h3 class="font-bold text-lg text-stone-900 dark:text-white mt-2">5 則廣告說明（每則 ≤ 90 半形字）與撰寫策略解析</h3>
+                    </div>
+                    <span class="text-xs font-semibold text-orange-600 dark:text-orange-400">
+                        <i class="fa-solid fa-circle-check mr-1"></i>已超越 4 則基本門檻
+                    </span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="descriptions-grid"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 課堂簡報右下角快速翻頁浮動控制器 -->
+    <div class="fixed bottom-5 right-5 z-40 flex items-center gap-1.5 bg-white/95 dark:bg-stone-900/95 backdrop-blur-md px-3 py-2 rounded-2xl shadow-lg border border-orange-200/80 dark:border-stone-700/80">
+        <button onclick="stepTab(-1)" class="w-8 h-8 rounded-xl hover:bg-orange-50 dark:hover:bg-stone-800 text-stone-600 dark:text-stone-300 flex items-center justify-center transition" title="上一頁簡報 (方向鍵 ←)">
+            <i class="fa-solid fa-chevron-left text-xs"></i>
+        </button>
+        <span id="slide-counter" class="px-2 text-xs font-bold text-orange-600 dark:text-orange-400 tabular-nums select-none">
+            1 / 4
+        </span>
+        <button onclick="stepTab(1)" class="w-8 h-8 rounded-xl hover:bg-orange-50 dark:hover:bg-stone-800 text-stone-600 dark:text-stone-300 flex items-center justify-center transition" title="下一頁簡報 (方向鍵 →)">
+            <i class="fa-solid fa-chevron-right text-xs"></i>
+        </button>
+    </div>
+
+    <!-- 頁尾簡報資訊 -->
+    <footer class="border-t border-orange-100 dark:border-stone-800 py-4 px-4 sm:px-6 lg:px-8 text-center text-xs text-stone-400 dark:text-stone-500">
+        逢甲大學全球行銷碩士班 (Global Marketing) Google Ads 廣告投放專案報告 ・ 預算控管：NT$ 150 (ATM 匯款)
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- JSON 結構化專案資料庫（完整收錄實際設定之受眾、50組關鍵字、15標題、5描述）-->
+    <!-- ===================================================================== -->
+    <script id="fcu-ads-project-json" type="application/json">
+    {
+        "audiences": [
+            {
+                "title": "受眾一：跨領域與非商管背景青年（18–26 歲 / 無子女為主）",
+                "tag": "學歷升級與轉職外商",
+                "icon": "fa-graduation-cap",
+                "color": "text-orange-700 bg-orange-100/80 dark:bg-orange-950/60 dark:text-orange-300",
+                "origin": "設定由來：納入 18–24 歲及不限科系族群。許多文組、設計或理工應屆生想進入外商與品牌端，卻擔心「非本科系考不上」或「畢業即失業」。本學程強調跨領域包容性與實戰作品集，能直接解決其職涯焦慮。"
+            },
+            {
+                "title": "受眾二：職場遇到天花板的專員與儲備主管（25–44 歲）",
+                "tag": "在職進修與決策力躍升",
+                "icon": "fa-briefcase",
+                "color": "text-amber-800 bg-amber-100/90 dark:bg-amber-950/60 dark:text-amber-300",
+                "origin": "設定由來：涵蓋 25–34 與 35–44 歲在職族群（同時包容有子女與無子女的職場人士）。此族群在職場多負責執行端工作，渴望透過「24 學分高效修業」與「CEO 導師親授商業決策」，從執行者晉升為品牌操盤手。"
+            },
+            {
+                "title": "受眾三：中部企業二代與高階管理進修者（45–65 歲以上）",
+                "tag": "品牌轉型與 AI 策略賦能",
+                "icon": "fa-chess-king",
+                "color": "text-violet-700 bg-violet-100/80 dark:bg-violet-950/60 dark:text-violet-300",
+                "origin": "設定由來：特別保留 45–65 歲以上高齡層與有子女家長族群。台中擁有龐大製造業與中小企業主，二代接班與中高階主管正面臨「全球在地化行銷」與「AI 轉型」需求，具備高度進修動機與資源。"
+            },
+            {
+                "title": "受眾四：嚮往國際雙聯與港澳來台進修生（全台灣地區及華語圈）",
+                "tag": "英國雙聯與高CP值留學",
+                "icon": "fa-earth-asia",
+                "color": "text-rose-700 bg-rose-100/80 dark:bg-rose-950/60 dark:text-rose-300",
+                "origin": "設定由來：針對關注「台灣英國雙聯碩士（Essex）」、「1年拿碩士」及「港澳人士台灣進修碩士」的受眾。透過雙語授課與國際認證學歷，提供高性價比的國際升學路徑。"
+            }
+        ],
+        "keywordPillars": [
+            {
+                "group": "學程與地緣核心",
+                "count": 13,
+                "icon": "fa-landmark",
+                "reason": "鎖定直接搜尋「逢甲行銷碩士」、「台中行銷研究所推薦」、「台中企管碩士」的在地與精準品牌流量，攔截最高報考意向者。"
+            },
+            {
+                "group": "修業效率與轉職痛點",
+                "count": 11,
+                "icon": "fa-bolt",
+                "reason": "針對考生最在意的「非本科系考行銷研究所」、「碩士一年畢業」、「在職進修碩士」、「碩士獎學金/學費」設計，降低進修門檻疑慮。"
+            },
+            {
+                "group": "AI 與品牌美學趨勢",
+                "count": 9,
+                "icon": "fa-wand-magic-sparkles",
+                "reason": "結合當代行銷最熱門的「AI Marketing Strategy」、「AI行銷實戰」、「品牌美學行銷」、「文創與體驗行銷」，展現課程前瞻性。"
+            },
+            {
+                "group": "高薪職涯與商模決策",
+                "count": 9,
+                "icon": "fa-chart-line",
+                "reason": "回應投資報酬率考量，涵蓋「行銷碩士畢業起薪與出路」、「如何進外商行銷」、「行銷主管進修」、「商業模決策」，吸引企圖心強的受眾。"
+            },
+            {
+                "group": "國際雙聯與英文檢索",
+                "count": 8,
+                "icon": "fa-globe",
+                "reason": "佈局「FCU Global Marketing」、「台灣英國雙聯碩士」、「港澳人士台灣進修碩士」等雙語關鍵字，精準觸及重視國際化的申請者。"
+            }
+        ],
+        "keywords": [
+            { "term": "逢甲行銷碩士", "group": "學程與地緣核心" },
+            { "term": "FCU Global Marketing", "group": "國際雙聯與英文檢索" },
+            { "term": "台中行銷研究所推薦", "group": "學程與地緣核心" },
+            { "term": "台中碩士", "group": "學程與地緣核心" },
+            { "term": "台中碩士進修", "group": "學程與地緣核心" },
+            { "term": "台中行銷系", "group": "學程與地緣核心" },
+            { "term": "台中企管碩士", "group": "學程與地緣核心" },
+            { "term": "行銷研究所", "group": "學程與地緣核心" },
+            { "term": "行銷碩士", "group": "學程與地緣核心" },
+            { "term": "商管研究所", "group": "學程與地緣核心" },
+            { "term": "商管研究所推薦", "group": "學程與地緣核心" },
+            { "term": "碩士班推薦", "group": "學程與地緣核心" },
+            { "term": "全球行銷", "group": "學程與地緣核心" },
+
+            { "term": "非本科系考行銷研究所", "group": "修業效率與轉職痛點" },
+            { "term": "非本科系研究", "group": "修業效率與轉職痛點" },
+            { "term": "碩士一年畢業", "group": "修業效率與轉職痛點" },
+            { "term": "重返校園讀碩士", "group": "修業效率與轉職痛點" },
+            { "term": "在職進修碩士", "group": "修業效率與轉職痛點" },
+            { "term": "在職行銷進修", "group": "修業效率與轉職痛點" },
+            { "term": "Part time Master", "group": "修業效率與轉職痛點" },
+            { "term": "行銷進修課程", "group": "修業效率與轉職痛點" },
+            { "term": "碩士奬學金", "group": "修業效率與轉職痛點" },
+            { "term": "研究所助學金", "group": "修業效率與轉職痛點" },
+            { "term": "行銷碩士班學費", "group": "修業效率與轉職痛點" },
+
+            { "term": "AI Marketing Strategy", "group": "AI 與品牌美學趨勢" },
+            { "term": "AI Marketing Master", "group": "AI 與品牌美學趨勢" },
+            { "term": "AI行銷實戰", "group": "AI 與品牌美學趨勢" },
+            { "term": "AI行銷課程", "group": "AI 與品牌美學趨勢" },
+            { "term": "品牌美學行銷", "group": "AI 與品牌美學趨勢" },
+            { "term": "品牌行銷課程", "group": "AI 與品牌美學趨勢" },
+            { "term": "品牌定位", "group": "AI 與品牌美學趨勢" },
+            { "term": "文創與體驗行銷", "group": "AI 與品牌美學趨勢" },
+            { "term": "跨領域行銷", "group": "AI 與品牌美學趨勢" },
+
+            { "term": "行銷碩士畢業起薪與出路", "group": "高薪職涯與商模決策" },
+            { "term": "行銷碩士畢業出路與薪資", "group": "高薪職涯與商模決策" },
+            { "term": "行銷碩士起薪", "group": "高薪職涯與商模決策" },
+            { "term": "如何進外商行銷", "group": "高薪職涯與商模決策" },
+            { "term": "行銷主管進修", "group": "高薪職涯與商模決策" },
+            { "term": "Executive Marketing Taiwan", "group": "高薪職涯與商模決策" },
+            { "term": "商業模決策", "group": "高薪職涯與商模決策" },
+            { "term": "國際行銷策略", "group": "高薪職涯與商模決策" },
+            { "term": "全球在地化行銷", "group": "高薪職涯與商模決策" },
+
+            { "term": "global marketing", "group": "國際雙聯與英文檢索" },
+            { "term": "International Marketing", "group": "國際雙聯與英文檢索" },
+            { "term": "Marketing Master Taiwan", "group": "國際雙聯與英文檢索" },
+            { "term": "master program", "group": "國際雙聯與英文檢索" },
+            { "term": "MBA Program", "group": "國際雙聯與英文檢索" },
+            { "term": "雙聯行銷碩士", "group": "國際雙聯與英文檢索" },
+            { "term": "台灣英國雙聯碩士", "group": "國際雙聯與英文檢索" },
+            { "term": "港澳人士台灣進修碩士", "group": "國際雙聯與英文檢索" }
+        ],
+        "headlines": [
+            { "text": "非本科系也能考 跨領域行銷碩士", "reason": "【破除門檻】直接回應非商管背景學生的最大擔憂，強調歡迎跨領域轉職報考，擴大潛在申請母體。" },
+            { "text": "1年拿碩士，值得嗎？", "reason": "【疑問鉤子】利用反問句製造好奇心，並點出最快 1 年取得碩士學位的高時間投資報酬率。" },
+            { "text": "AI 時代，行銷人怎升級？", "reason": "【科技焦慮切入】精準擊中現職行銷人擔心被 AI 取代的痛點，引導點擊探索 AI 策略課程。" },
+            { "text": "30歲轉型品牌決策者", "reason": "【年齡與職涯共鳴】鎖定 30 歲前後面臨職涯瓶頸的上班族，訴求從基層向管理決策層躍升。" },
+            { "text": "不做執行，做品牌操盤手", "reason": "【角色定位升級】強烈對比「打雜執行」與「策略操盤」，激發受眾對職涯高度的渴望。" },
+            { "text": "24學分，下班也能高效畢業", "reason": "【具體數據亮點】以「24學分」具體量化修業負擔輕、彈性高，吸引需要兼顧工作的在職人士。" },
+            { "text": "零商管背景，怎麼進外商？", "reason": "【外商夢痛點】針對嚮往外商高薪卻缺乏商管學歷的族群，提供明確的學歷與實戰跳板。" },
+            { "text": "把職場經驗變碩士文憑", "reason": "【經驗價值化】肯定在職人士的實務歷練，說明學程能將工作經驗系統化並轉化為高含金量學位。" },
+            { "text": "不讀死書，跟 CEO 學品牌", "reason": "【師資差異化】打破傳統研究所偏重純學術理論的刻板印象，強調企業 CEO 親授實戰心法。" },
+            { "text": "品牌美學 × AI 實戰", "reason": "【雙引擎課程特色】簡潔有力呈現「感性美學」與「理性 AI 數據」結合的獨特課程定位。" },
+            { "text": "在台中，修世界級行銷策略課", "reason": "【地緣優勢強化】訴求無需北上或出國，在台中逢甲即可享有國際級師資與全球視野課程。" },
+            { "text": "別讓學歷限制你的天花板", "reason": "【職場升遷痛點】直指許多優秀人才因缺乏碩士學歷而卡關晉升的現實，促發行動決心。" },
+            { "text": "履歷停在專員？用碩士破天花板", "reason": "【具體職稱刺痛】點出「萬年專員」的職涯焦慮，提出透過碩士學位突破薪資與職級瓶頸的解方。" },
+            { "text": "畢業即失業？直接拿外商通行證", "reason": "【應屆生焦慮解決】針對大四應屆生對未來就業的不安，將本學程定位為通往外商企業的通行證。" },
+            { "text": "怕畢業沒出路？跟CEO建立人脈圈", "reason": "【人脈資源背書】強調就讀期間能直接與企業總經理互動建立高端人脈，消除畢業出路疑慮。" }
+        ],
+        "longHeadlines": [
+            {
+                "text": "打破科系限制！逢甲全球行銷碩士班，用真實商業案例與 CEO 導師帶你跨界進軍外商",
+                "reason": "完整結合「不限科系」、「真實商業案例」、「CEO 導師」與「進軍外商」四大核心誘因，適合跨領域轉職族群。"
+            },
+            {
+                "text": "24學分高效率修業！看學長姐如何在逢甲全球行銷碩士班1年完成學業、搶先卡位高薪職缺",
+                "reason": "以「24學分」與「1年完成學業」的時間效率為核心，搭配學長姐高薪就業實證，強化投資報酬率。"
+            },
+            {
+                "text": "別只會下指令！逢甲全球行銷碩士班結合 AI 應用與品牌美學，培養無法被取代的策略腦",
+                "reason": "針對 AI 浪潮下只會操作工具的基層行銷人，強調培養高階「策略腦」與不可取代性。"
+            },
+            {
+                "text": "把職場歷練變決策資本！逢甲全球行銷碩士班，專為想突破天花板的職場人打造商模思維",
+                "reason": "專為在職人士撰寫，訴求將過去的工作經驗昇華為商業模式決策能力，突破職涯天花板。"
+            }
+        ],
+        "descriptions": [
+            {
+                "text": "無商管背景也沒關係！透過 CEO 導師與產學實戰專案，把你的跨界視角變外商搶手履歷。",
+                "reason": "【消除背景焦慮】首句即安撫非商管背景考生，接著以「CEO 導師」與「產學實戰」證明能打造外商青睞的差異化履歷。"
+            },
+            {
+                "text": "拒絕無效拖延！24學分高效修業，亦可銜接英國 Essex 雙聯學位，用最短時間拉高起薪。",
+                "reason": "【時間效率與國際雙聯】點出「24學分高效畢業」與「英國 Essex 雙聯學位」兩大王牌，訴求高效率投資並拉高畢業起薪。"
+            },
+            {
+                "text": "別只會下指令！結合 AI 應用、品牌美學與企業參訪，讓你從執行者躍升品牌策略操盤手。",
+                "reason": "【職能升級路徑】具體列出「AI 應用、品牌美學、企業參訪」三大教學支柱，描繪從基層執行晉升策略操盤手的清晰藍圖。"
+            },
+            {
+                "text": "進修最怕讀死書！由企業總經理親授商業決策與品牌定位，把你的職場歷練化為升遷資本。",
+                "reason": "【實務導向保證】針對在職人士最怕學術脫節的心理，強調由企業總經理親授實戰決策，直接轉化為職場升遷籌碼。"
+            },
+            {
+                "text": "24學分高效修業！由企業CEO與名師聯手授課，結合AI應用與品牌美學，解決真實商業難題。",
+                "reason": "【全方位亮點總結】高度濃縮「24學分」、「CEO與名師聯手」、「AI與品牌美學」及「解決真實商業難題」，適合作為全能型描述搭配各類標題。"
+            }
+        ],
+        "dailyPerformance": [
+            { "date": "12/07 (一)", "clicks": 0, "impressions": 0, "cost": 0 },
+            { "date": "12/08 (二)", "clicks": 12, "impressions": 380, "cost": 34.2 },
+            { "date": "12/09 (三)", "clicks": 4, "impressions": 125, "cost": 10.5 },
+            { "date": "12/10 (四)", "clicks": 11, "impressions": 270, "cost": 22.8 },
+            { "date": "12/11 (五)", "clicks": 8, "impressions": 220, "cost": 16.5 },
+            { "date": "12/12 (六)", "clicks": 5, "impressions": 135, "cost": 9.0 },
+            { "date": "12/13 (日)", "clicks": 28, "impressions": 531, "cost": 48.48 }
+        ]
+    }
+    </script>
+
+    <!-- 應用程式互動與字數檢核邏輯 -->
+    <script>
+        let PROJECT_DATA = {};
+        try {
+            PROJECT_DATA = JSON.parse(document.getElementById('fcu-ads-project-json').textContent);
+        } catch (e) {
+            console.error('JSON 解析錯誤:', e);
+        }
+
+        let currentPerfMetric = 'clicks';
+        let currentKwGroup = '全部';
+        const TAB_ORDER = ['overview', 'performance', 'strategy', 'adcopy'];
+        let currentTabIdx = 0;
+
+        /**
+         * 切換全版位廣告預覽渠道 (Search / Display / YouTube / Discover / Gmail)
+         */
+        function setPreviewChannel(channel) {
+            const channels = ['search', 'display', 'youtube', 'discover', 'gmail'];
+            channels.forEach(c => {
+                const btn = document.getElementById(`ch-btn-${c}`);
+                if (!btn) return;
+                if (c === channel) {
+                    btn.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-orange-500 text-white shadow-2xs transition';
+                } else {
+                    btn.className = 'px-3 py-1.5 rounded-xl text-xs font-medium bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 hover:bg-stone-200 transition';
+                }
+            });
+
+            const searchBox = document.getElementById('preview-box-search');
+            const visualBox = document.getElementById('preview-box-visual');
+            const badge = document.getElementById('visual-channel-badge');
+            const mediaBanner = document.getElementById('visual-media-banner');
+
+            if (channel === 'search') {
+                searchBox.classList.remove('hidden');
+                visualBox.classList.add('hidden');
+            } else {
+                searchBox.classList.add('hidden');
+                visualBox.classList.remove('hidden');
+                const labels = {
+                    display: '圖像多媒體廣告版位（網站橫幅）',
+                    youtube: 'YouTube「首頁」動態消息廣告（5:49 學程影音）',
+                    discover: 'Google 探索 (Discover) 推薦資訊流',
+                    gmail: 'Gmail 促銷內容分頁原生廣告'
+                };
+                if (badge) badge.textContent = labels[channel] || '';
+                if (mediaBanner) {
+                    if (channel === 'youtube') {
+                        mediaBanner.className = 'h-36 sm:h-44 bg-gradient-to-r from-stone-900 via-stone-800 to-orange-950 text-white flex items-center justify-between px-6 relative';
+                        mediaBanner.innerHTML = `
+                            <div>
+                                <span class="px-2 py-0.5 rounded bg-red-600 text-white text-[10px] font-bold"><i class="fa-brands fa-youtube mr-1"></i>5:49 學程介紹影片</span>
+                                <div class="font-bold text-base sm:text-lg tracking-wide mt-1.5">GLOBAL MARKETING</div>
+                                <div class="text-[11px] text-amber-300 mt-0.5">UNLOCK GLOBAL MARKETING SECRETS THAT WORK</div>
+                            </div>
+                            <div class="w-14 h-14 rounded-full bg-white/15 backdrop-blur-xs flex items-center justify-center text-white text-xl border border-white/30">
+                                <i class="fa-solid fa-play ml-0.5"></i>
+                            </div>
+                        `;
+                    } else {
+                        mediaBanner.className = 'h-36 sm:h-44 bg-gradient-to-r from-orange-100 via-amber-50 to-yellow-50 dark:from-stone-800 dark:to-stone-700 flex items-center justify-between px-6 relative';
+                        mediaBanner.innerHTML = `
+                            <div>
+                                <span class="px-2 py-0.5 rounded bg-orange-500 text-white text-[10px] font-bold">FCU GLOBAL MARKETING</span>
+                                <div class="font-bold text-base sm:text-lg text-stone-800 dark:text-white mt-1.5">職場菁英 × 商管策略實戰</div>
+                                <div class="text-xs text-stone-500 dark:text-stone-300 mt-0.5">11 張實戰職場情境圖自動輪播優化</div>
+                            </div>
+                            <div class="w-16 h-16 rounded-2xl bg-white/80 dark:bg-stone-900/60 flex items-center justify-center text-orange-500 text-2xl shadow-xs">
+                                <i class="fa-solid fa-people-group"></i>
+                            </div>
+                        `;
+                    }
+                }
+            }
+        }
+
+        /**
+         * 計算半形字元長度（全形中文計 2、半形英文/數字計 1）
+         */
+        function getHalfWidthLength(str) {
+            let len = 0;
+            for (let i = 0; i < str.length; i++) {
+                len += str.charCodeAt(i) > 255 ? 2 : 1;
+            }
+            return len;
+        }
+
+        /**
+         * 隨機組合預覽 Google 搜尋廣告結果
+         */
+        function shuffleAdPreview() {
+            const hList = [...PROJECT_DATA.headlines].sort(() => Math.random() - 0.5).slice(0, 2);
+            const dList = [...PROJECT_DATA.descriptions].sort(() => Math.random() - 0.5).slice(0, 2);
+
+            document.getElementById('serp-preview-headline').textContent = hList.map(h => h.text).join(' – ');
+            document.getElementById('serp-preview-description').textContent = dList.map(d => d.text).join(' ');
+
+            const vHead = document.getElementById('visual-preview-headline');
+            const vDesc = document.getElementById('visual-preview-desc');
+            if (vHead) vHead.textContent = hList[0].text;
+            if (vDesc) vDesc.textContent = dList[0].text;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            renderAudiences();
+            renderKeywordPillars();
+            renderKeywordFilters();
+            renderKeywordsList();
+            renderHeadlines();
+            renderLongHeadlines();
+            renderDescriptions();
+            renderPerfChart();
+
+            window.addEventListener('resize', () => {
+                if (!document.getElementById('section-performance').classList.contains('hidden')) {
+                    renderPerfChart();
+                }
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight') stepTab(1);
+                if (e.key === 'ArrowLeft') stepTab(-1);
+            });
+        });
+
+        function initTheme() {
+            const saved = localStorage.getItem('fcu_ads_theme');
+            if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+            }
+        }
+
+        function toggleTheme() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem('fcu_ads_theme', isDark ? 'dark' : 'light');
+            renderPerfChart();
+        }
+
+        function stepTab(dir) {
+            const nextIdx = (currentTabIdx + dir + TAB_ORDER.length) % TAB_ORDER.length;
+            switchTab(TAB_ORDER[nextIdx]);
+        }
+
+        function switchTab(tabName) {
+            currentTabIdx = Math.max(0, TAB_ORDER.indexOf(tabName));
+            const counterEl = document.getElementById('slide-counter');
+            if (counterEl) counterEl.textContent = `${currentTabIdx + 1} / ${TAB_ORDER.length}`;
+
+            TAB_ORDER.forEach(t => {
+                const sec = document.getElementById(`section-${t}`);
+                const btn = document.getElementById(`tab-${t}`);
+                if (!sec || !btn) return;
+                
+                if (t === tabName) {
+                    sec.classList.remove('hidden');
+                    btn.className = 'tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-stone-800 text-orange-600 dark:text-orange-400 shadow-xs ring-1 ring-orange-200 dark:ring-stone-700 whitespace-nowrap transition';
+                } else {
+                    sec.classList.add('hidden');
+                    btn.className = 'tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-white hover:bg-white/60 dark:hover:bg-stone-800/60 whitespace-nowrap transition';
+                }
+            });
+
+            if (tabName === 'performance') {
+                setTimeout(renderPerfChart, 50);
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function togglePresentationMode() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(() => {});
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                }
+            }
+        }
+
+        function renderAudiences() {
+            const grid = document.getElementById('audience-cards-grid');
+            if (!grid || !PROJECT_DATA.audiences) return;
+            grid.innerHTML = PROJECT_DATA.audiences.map(aud => `
+                <div class="hover-card p-5 rounded-2xl bg-stone-50/90 dark:bg-stone-800/50 border border-stone-200/70 dark:border-stone-700/60 flex flex-col justify-between gap-3">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-semibold ${aud.color}">
+                                <i class="fa-solid ${aud.icon} mr-1"></i>${aud.tag}
+                            </span>
+                        </div>
+                        <h3 class="font-bold text-sm sm:text-base text-stone-900 dark:text-white mb-2">${aud.title}</h3>
+                        <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-300 leading-relaxed">${aud.origin}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderKeywordPillars() {
+            const container = document.getElementById('kw-pillar-cards');
+            if (!container) return;
+            container.innerHTML = PROJECT_DATA.keywordPillars.map(p => `
+                <div class="hover-card p-4 rounded-xl bg-stone-50/90 dark:bg-stone-800/50 border border-stone-200/70 dark:border-stone-700/60 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="w-7 h-7 rounded-lg bg-orange-100 text-orange-600 dark:bg-orange-950 dark:text-orange-400 flex items-center justify-center text-xs">
+                                <i class="fa-solid ${p.icon}"></i>
+                            </span>
+                            <span class="text-[11px] font-semibold text-stone-400">${p.count} 組字詞</span>
+                        </div>
+                        <h3 class="font-bold text-xs sm:text-sm text-stone-900 dark:text-white mb-1.5">${p.group}</h3>
+                        <p class="text-[11px] sm:text-xs text-stone-600 dark:text-stone-300 leading-relaxed">${p.reason}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderKeywordFilters() {
+            const groups = ['全部', ...PROJECT_DATA.keywordPillars.map(p => p.group)];
+            const container = document.getElementById('kw-filter-buttons');
+            container.innerHTML = groups.map(g => {
+                const active = currentKwGroup === g;
+                const cls = active
+                    ? 'bg-orange-500 text-white font-semibold shadow-xs'
+                    : 'bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 hover:bg-stone-200';
+                return `<button onclick="filterKeywords('${g}')" class="px-2.5 py-1 rounded-lg text-xs transition ${cls}">${g}</button>`;
+            }).join('');
+        }
+
+        function filterKeywords(group) {
+            currentKwGroup = group;
+            renderKeywordFilters();
+            renderKeywordsList();
+        }
+
+        function renderKeywordsList() {
+            const container = document.getElementById('keyword-tags-container');
+            const countEl = document.getElementById('kw-visible-count');
+            if (!container) return;
+
+            const filtered = PROJECT_DATA.keywords.filter(k => currentKwGroup === '全部' || k.group === currentKwGroup);
+            if (countEl) countEl.textContent = filtered.length;
+
+            const badgeColors = {
+                '學程與地緣核心': 'bg-orange-50 text-orange-700 border-orange-200/80 dark:bg-orange-950/50 dark:text-orange-300 dark:border-orange-800/60',
+                '修業效率與轉職痛點': 'bg-yellow-50 text-yellow-800 border-yellow-200/80 dark:bg-yellow-950/50 dark:text-yellow-300 dark:border-yellow-800/60',
+                'AI 與品牌美學趨勢': 'bg-violet-50 text-violet-700 border-violet-200/80 dark:bg-violet-950/50 dark:text-violet-300 dark:border-violet-800/60',
+                '高薪職涯與商模決策': 'bg-amber-50 text-amber-800 border-amber-200/80 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800/60',
+                '國際雙聯與英文檢索': 'bg-rose-50 text-rose-700 border-rose-200/80 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-800/60'
+            };
+
+            container.innerHTML = filtered.map(kw => {
+                const colorCls = badgeColors[kw.group] || 'bg-white text-stone-700 border-stone-200';
+                return `
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium border ${colorCls} shadow-2xs">
+                        <span>${kw.term}</span>
+                    </span>
+                `;
+            }).join('');
+        }
+
+        function renderHeadlines() {
+            const grid = document.getElementById('headlines-grid');
+            grid.innerHTML = PROJECT_DATA.headlines.map((h, idx) => {
+                const charLen = getHalfWidthLength(h.text);
+                const isValid = charLen <= 30;
+                return `
+                    <div class="hover-card p-4 rounded-xl bg-stone-50/80 dark:bg-stone-800/50 border border-stone-200/70 dark:border-stone-700/60 flex flex-col justify-between gap-2.5">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-1.5">
+                                <span class="text-[11px] font-bold text-orange-600 dark:text-orange-400">標題 #${String(idx + 1).padStart(2, '0')}</span>
+                                <span class="px-2 py-0.5 rounded text-[11px] font-semibold tabular-nums ${isValid ? 'bg-amber-50 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300' : 'bg-rose-100 text-rose-800 dark:bg-rose-950/70 dark:text-rose-300'}">
+                                    ${charLen} / 30 半形字
+                                </span>
+                            </div>
+                            <div class="font-bold text-sm sm:text-base text-stone-900 dark:text-white">${h.text}</div>
+                        </div>
+                        <p class="text-xs text-stone-600 dark:text-stone-300 leading-relaxed pt-2 border-t border-stone-200/60 dark:border-stone-700/60">
+                            ${h.reason}
+                        </p>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderLongHeadlines() {
+            const grid = document.getElementById('long-headlines-grid');
+            if (!grid || !PROJECT_DATA.longHeadlines) return;
+            grid.innerHTML = PROJECT_DATA.longHeadlines.map((lh, idx) => {
+                const charLen = getHalfWidthLength(lh.text);
+                return `
+                    <div class="hover-card p-4 rounded-xl bg-orange-50/50 dark:bg-orange-950/20 border border-orange-200/60 dark:border-orange-800/40 flex flex-col justify-between gap-2">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-1.5">
+                                <span class="text-xs font-bold text-orange-600 dark:text-orange-400">長標題 #0${idx + 1}</span>
+                                <span class="px-2 py-0.5 rounded text-[11px] font-semibold tabular-nums bg-orange-100/80 text-orange-700 dark:bg-orange-950 dark:text-orange-300">
+                                    ${charLen} / 90 半形字
+                                </span>
+                            </div>
+                            <p class="font-semibold text-sm text-stone-900 dark:text-white leading-relaxed">${lh.text}</p>
+                        </div>
+                        <p class="text-xs text-stone-600 dark:text-stone-300 leading-relaxed pt-2 border-t border-orange-200/50 dark:border-orange-800/40">
+                            ${lh.reason}
+                        </p>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderDescriptions() {
+            const grid = document.getElementById('descriptions-grid');
+            grid.innerHTML = PROJECT_DATA.descriptions.map((d, idx) => {
+                const charLen = getHalfWidthLength(d.text);
+                const isValid = charLen <= 90;
+                return `
+                    <div class="hover-card p-5 rounded-xl bg-stone-50/80 dark:bg-stone-800/50 border border-stone-200/70 dark:border-stone-700/60 flex flex-col justify-between gap-3">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="text-xs font-bold text-amber-600 dark:text-amber-400">廣告說明 #0${idx + 1}</span>
+                                <span class="px-2 py-0.5 rounded text-[11px] font-semibold tabular-nums ${isValid ? 'bg-amber-50 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300' : 'bg-rose-100 text-rose-800'}">
+                                    ${charLen} / 90 半形字
+                                </span>
+                            </div>
+                            <p class="font-medium text-sm text-stone-900 dark:text-white leading-relaxed">${d.text}</p>
+                        </div>
+                        <p class="text-xs text-stone-600 dark:text-stone-300 leading-relaxed pt-2.5 border-t border-stone-200/60 dark:border-stone-700/60">
+                            ${d.reason}
+                        </p>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function setPerfMetric(metric) {
+            currentPerfMetric = metric;
+            ['clicks', 'impressions', 'cost'].forEach(m => {
+                const btn = document.getElementById(`perf-btn-${m}`);
+                if (m === metric) {
+                    btn.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-orange-50 text-orange-600 border border-orange-200 dark:bg-orange-950/60 dark:text-orange-300 dark:border-orange-800 transition';
+                } else {
+                    btn.className = 'px-3 py-1.5 rounded-xl text-xs font-medium bg-stone-100 text-stone-600 dark:bg-stone-800 dark:text-stone-300 transition';
+                }
+            });
+            renderPerfChart();
+        }
+
+        function renderPerfChart() {
+            const svg = document.getElementById('perf-chart-svg');
+            const wrapper = document.getElementById('perf-chart-wrapper');
+            if (!svg || !wrapper) return;
+
+            const width = wrapper.clientWidth || 560;
+            const height = wrapper.clientHeight || 240;
+            const padLeft = 44, padRight = 24, padTop = 24, padBottom = 30;
+            const plotW = Math.max(width - padLeft - padRight, 100);
+            const plotH = Math.max(height - padTop - padBottom, 80);
+
+            const data = PROJECT_DATA.dailyPerformance;
+            const maxVal = Math.max(...data.map(d => d[currentPerfMetric]), 5) * 1.25;
+            const isDark = document.documentElement.classList.contains('dark');
+            const gridColor = isDark ? 'rgba(168,162,158,0.15)' : 'rgba(168,162,158,0.28)';
+            const textColor = isDark ? '#A8A29E' : '#78716C';
+            const colors = { clicks: '#F97316', impressions: '#EAB308', cost: '#8B5CF6' };
+            const stroke = colors[currentPerfMetric];
+
+            let gridHtml = '';
+            for (let i = 0; i <= 4; i++) {
+                const ratio = i / 4;
+                const y = padTop + plotH - ratio * plotH;
+                const val = Math.round(maxVal * ratio);
+                gridHtml += `
+                    <line x1="${padLeft}" y1="${y}" x2="${width - padRight}" y2="${y}" stroke="${gridColor}" stroke-dasharray="3 3" />
+                    <text x="${padLeft - 8}" y="${y + 4}" text-anchor="end" fill="${textColor}" font-size="11">${val}</text>
+                `;
+            }
+
+            const points = data.map((item, idx) => {
+                const x = padLeft + (idx / (data.length - 1)) * plotW;
+                const y = padTop + plotH - (item[currentPerfMetric] / maxVal) * plotH;
+                return { x, y, ...item };
+            });
+
+            const polyline = points.map(p => `${p.x},${p.y}`).join(' ');
+            const area = `M ${points[0].x},${padTop + plotH} L ${points.map(p => `${p.x},${p.y}`).join(' L ')} L ${points[points.length - 1].x},${padTop + plotH} Z`;
+
+            const nodesHtml = points.map(p => {
+                const label = currentPerfMetric === 'cost' ? `$${p.cost}` : p[currentPerfMetric];
+                return `
+                    <text x="${p.x}" y="${height - 8}" text-anchor="middle" fill="${textColor}" font-size="11">${p.date}</text>
+                    <circle cx="${p.x}" cy="${p.y}" r="5" fill="${isDark ? '#1E293B' : '#FFFFFF'}" stroke="${stroke}" stroke-width="2.5" />
+                    <text x="${p.x}" y="${p.y - 10}" text-anchor="middle" fill="${stroke}" font-size="11" font-weight="bold">${label}</text>
+                `;
+            }).join('');
+
+            svg.innerHTML = `
+                <defs>
+                    <linearGradient id="fcuChartGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="${stroke}" stop-opacity="0.22" />
+                        <stop offset="100%" stop-color="${stroke}" stop-opacity="0.0" />
+                    </linearGradient>
+                </defs>
+                ${gridHtml}
+                <path d="${area}" fill="url(#fcuChartGrad)" />
+                <polyline fill="none" stroke="${stroke}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${polyline}" />
+                ${nodesHtml}
+            `;
+        }
+    </script>
+</body>
+</html>
